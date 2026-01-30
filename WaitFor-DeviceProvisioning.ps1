@@ -1,5 +1,5 @@
 <#
-@Filename   : WaitFor-Universal.ps1
+@Filename   : WaitFor-DeviceProvisioning.ps1
 @Author     : JJA
 @Date       : 01/2026
 
@@ -21,7 +21,7 @@ param(
     [ValidateSet('Device Provisioning', 'MDM Application')]
     [string[]]$TypeFilter,
     [string[]]$IDFilter,
-    [string]$LogFile = "C:\Windows\Temp\Logs\WaitFor-Universal.log"
+    [string]$LogFile = "C:\Windows\Temp\Logs\WaitFor-DeviceProvisioning.log"
 )
 
 #=================================================================================================

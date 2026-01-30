@@ -1,4 +1,4 @@
-# WaitFor-Universal.ps1
+# WaitFor-DeviceProvisioning.ps1
 
 ## Overview
 
