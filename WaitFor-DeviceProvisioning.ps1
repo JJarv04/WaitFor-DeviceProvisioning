@@ -32,8 +32,8 @@ $UIRefreshInterval = 1
 # App Detections Refresh interval (seconds)
 $ADRefreshInterval = 60
 
-# Application definitions 
-$Applications = @(
+# Item definitions 
+$ItemDefinitions = @(
     @{
         ID               = $null
         Group            = "ALL"
@@ -123,15 +123,15 @@ $Applications = @(
 
 # If provided, filter application list down to types specified in script params
 if ($null -ne $TypeFilter) {
-    $Applications = $Applications | Where-Object { $_.Type -in $TypeFilter}
+    $ItemDefinitions = $ItemDefinitions | Where-Object { $_.Type -in $TypeFilter}
 }
 # If provided, filter application list down to IDs specified in script params
 if ($null -ne $IDFilter) {
-    $Applications = $Applications | Where-Object { $_.ID -in $IDFilter }
+    $ItemDefinitions = $ItemDefinitions | Where-Object { $_.ID -in $IDFilter }
 }
 
 # Guard against param filters nullifying the app list. If so, just exit.
-if ($Applications.count -eq 0) {
+if ($ItemDefinitions.count -eq 0) {
     Write-Output "Script params have filtered out all applications! Exiting.."
     exit 0
 }
@@ -227,7 +227,7 @@ $TimeoutLabel = $Window.FindName("TimeoutLabel")
 $ElapsedLabel = $Window.FindName("ElapsedLabel")
 $ProgressBar = $Window.FindName("ProgressBar")
 
-$ItemStatus = foreach ($Item in $Applications) {
+$ItemStatus = foreach ($Item in $ItemDefinitions) {
     [PSCustomObject]@{
         Name      = $Item.Name
         Type      = $Item.Type
