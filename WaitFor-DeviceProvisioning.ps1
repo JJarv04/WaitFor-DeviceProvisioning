@@ -29,8 +29,8 @@ param(
 
 # UI Refresh interval (seconds)
 $UIRefreshInterval = 1
-# App Detections Refresh interval (seconds)
-$ADRefreshInterval = 60
+# Item Detections Refresh interval (seconds)
+$IDRefreshInterval = 60
 
 # Item definitions 
 $ItemDefinitions = @(
@@ -121,22 +121,22 @@ $ItemDefinitions = @(
     }    
 )
 
-# If provided, filter application list down to types specified in script params
+# If provided, filter item list down to types specified in script params
 if ($null -ne $TypeFilter) {
     $ItemDefinitions = $ItemDefinitions | Where-Object { $_.Type -in $TypeFilter}
 }
-# If provided, filter application list down to IDs specified in script params
+# If provided, filter item list down to IDs specified in script params
 if ($null -ne $IDFilter) {
     $ItemDefinitions = $ItemDefinitions | Where-Object { $_.ID -in $IDFilter }
 }
 
-# Guard against param filters nullifying the app list. If so, just exit.
+# Guard against param filters nullifying the item list. If so, just exit.
 if ($ItemDefinitions.count -eq 0) {
-    Write-Output "Script params have filtered out all applications! Exiting.."
+    Write-Output "Script params have filtered out all item definitions! Exiting.."
     exit 0
 }
 
-#=================================================================================================
+#====================================================================s=============================
 
 Add-Type -AssemblyName PresentationFramework
 $Xaml = @"
@@ -264,7 +264,7 @@ $UiTimer.Add_Tick({
 #=================================================================================================
 
 $DetectionTimer = New-Object System.Windows.Threading.DispatcherTimer
-$DetectionTimer.Interval = [TimeSpan]::FromSeconds($ADRefreshInterval)
+$DetectionTimer.Interval = [TimeSpan]::FromSeconds($IDRefreshInterval)
 
 # Use a named scriptblock so we can invoke it immediately, then let the timer invoke it on interval
 $DetectionHandler = {
