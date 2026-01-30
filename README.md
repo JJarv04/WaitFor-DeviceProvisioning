@@ -10,7 +10,7 @@ A configurable PowerShell monitoring script designed to run during MDT task sequ
 - **Extensible Definitions**: Definitions can be expanded modularly with multiple options for filtering, display & detection.
 - **Elapsed/Timeout Timer**: Displays elapsed time and remaining timeout period
 - **Skip/Continue Button**: Allows administrators to bypass the wait screen if needed
-- **Flexible Filtering**: Filter applications by type, group, or ID via script parameters
+- **Flexible Filtering**: Filter items by type, group, or ID via script parameters
 - **PowerShell 5+ Compatible**: Works across Windows PowerShell 5 and PowerShell Core 7
 
 ## Prerequisites
@@ -31,16 +31,16 @@ A configurable PowerShell monitoring script designed to run during MDT task sequ
     Default: 3000 (50 minutes)
 
 -GroupFilter <string[]>
-    Filter applications by group: 'ALL', 'STU', 'STF'
+    Filter items by group: 'ALL', 'STU', 'STF'
     Default: 'ALL'
     Valid values: 'ALL', 'STU', 'STF'
 
 -TypeFilter <string[]>
-    Filter applications by type
+    Filter items by type
     Valid values: 'Device Provisioning', 'MDM Application'
 
 -IDFilter <string[]>
-    Filter applications by custom ID
+    Filter items by custom ID
 
 -LogFile <string>
     Path to output log file
@@ -49,34 +49,34 @@ A configurable PowerShell monitoring script designed to run during MDT task sequ
 
 ## Usage Examples
 
-### Monitor all applications
+### Monitor all items
 ```powershell
-.\WaitFor-Universal.ps1
+.\WaitFor-DeviceProvisioning.ps1
 ```
 
 ### Monitor only Device Provisioning items
 ```powershell
-.\WaitFor-Universal.ps1 -TypeFilter 'Device Provisioning'
+.\WaitFor-DeviceProvisioning.ps1 -TypeFilter 'Device Provisioning'
 ```
 
 ### Monitor only MDM Applications with custom timeout
 ```powershell
-.\WaitFor-Universal.ps1 -TypeFilter 'MDM Application' -TimeoutSeconds 1800
+.\WaitFor-DeviceProvisioning.ps1 -TypeFilter 'MDM Application' -TimeoutSeconds 1800
 ```
 
 ### Monitor specific groups (STU = Student devices)
 ```powershell
-.\WaitFor-Universal.ps1 -GroupFilter 'STU'
+.\WaitFor-DeviceProvisioning.ps1 -GroupFilter 'STU'
 ```
 
 ### Custom window title and 30-minute timeout
 ```powershell
-.\WaitFor-Universal.ps1 -WindowTitle "Finalizing Your Device.." -TimeoutSeconds 1800
+.\WaitFor-DeviceProvisioning.ps1 -WindowTitle "Finalizing Your Device.." -TimeoutSeconds 1800
 ```
 
 ## Configuration
 
-Edit the `$Applications` array in the script to add or modify monitored items. Each application entry can consist of:
+Edit the `$ItemDefinitions` array in the script to add or modify monitored items. Each item entry can consist of:
 
 - **ID**: Optional ID used for filtering
 - **Name**: Display name in the UI
@@ -85,7 +85,7 @@ Edit the `$Applications` array in the script to add or modify monitored items. E
 - **FriendlyCriteria**: Human-readable description of detection method
 - **TestScript**: ScriptBlock containing detection logic (ScriptBlock retval true == detected)
 
-### Example Application Entry
+### Example Item Definition Entry
 
 ```powershell
 @{
@@ -104,19 +104,19 @@ Edit the `$Applications` array in the script to add or modify monitored items. E
 
 | Code | Meaning |
 |------|---------|
-| 0 | Success - All applications detected or user skipped |
-| 1 | Failure - Timeout reached before all apps installed |
+| 0 | Success - All items detected or user skipped |
+| 1 | Failure - Timeout reached before all items detected |
 
 ## UI Status Indicators
 
 | Status | Meaning |
 |--------|---------|
-| ⏳ Pending | Application not yet detected |
-| ✔ Complete | Application detected and ready |
+| ⏳ Pending | Item not yet detected |
+| ✔ Complete | Item detected and ready |
 
 
 ## Notes
-- All applications must be detected within the timeout period for successful exit
+- All items must be detected within the timeout period for successful exit
 - The Skip button allows users to force completion regardless of detection status
 
 ## Author
